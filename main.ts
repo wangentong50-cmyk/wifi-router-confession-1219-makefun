@@ -32,7 +32,20 @@ function checkMargin(text: string, cap: number): number {
   return margin;
 }
 
+function checkConfessionShape(text: string): void {
+  const beats = ["don't die randomly", "one last question", "even routers need boundaries"];
+  let cursor = -1;
+  for (const beat of beats) {
+    const at = text.indexOf(beat);
+    if (at < 0) throw new Error(`missing confession beat "${beat}"`);
+    if (at <= cursor) throw new Error(`confession beat "${beat}" is out of order`);
+    cursor = at;
+  }
+  if (!text.endsWith("boundaries.")) throw new Error("the boundaries punchline must close the line");
+}
+
 validate(ENTRY);
+checkConfessionShape(ENTRY);
 console.log(`Margin under the ${MAX_CHARS}-char gate: ${checkMargin(ENTRY, MAX_CHARS)} chars`);
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 mkdirSync(dirname(out), { recursive: true });
